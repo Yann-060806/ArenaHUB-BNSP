@@ -1,0 +1,24 @@
+.lapangan-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.lapangan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.lapangan-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.harga {
+  font-weight: bold;
+  color: #198754;
+  font-size: 18px;
+}

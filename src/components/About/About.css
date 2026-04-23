@@ -1,0 +1,43 @@
+.about-section {
+  padding: 80px 0;
+  background-color: #ffffff;
+}
+
+.about-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #198754;
+}
+
+.about-text {
+  margin-top: 15px;
+  color: #555;
+}
+
+.about-list {
+  margin-top: 20px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.about-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.about-list li:hover {
+  background: #e9f7ef;
+  transform: translateX(5px);
+}
+
+.about-image {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}

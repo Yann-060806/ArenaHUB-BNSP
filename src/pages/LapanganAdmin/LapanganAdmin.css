@@ -1,0 +1,81 @@
+.dashboard-content {
+  background-color: #eef7f0;
+  padding: 30px;
+}
+
+.card-table {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.thead-futsal th {
+  background-color: #198754 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+tbody tr td {
+  background-color: #ffffff;
+}
+
+tbody tr:hover td {
+  background-color: #f1fdf7;
+}
+
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.img-lapangan {
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 8px;
+}
+
+.btn-page {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background-color: #f1f3f5;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.btn-page:hover:not(:disabled) {
+  background-color: #198754;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-page:disabled {
+  background-color: #198754;
+  color: #fff;
+  cursor: not-allowed;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(25, 135, 84, 0.3);
+}
+
+.btn-page:first-child,
+.btn-page:last-child {
+  background-color: #e9ecef;
+  font-weight: 600;
+}
+
+.btn-page:first-child:hover:not(:disabled),
+.btn-page:last-child:hover:not(:disabled) {
+  background-color: #157347;
+}

@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap");
+
+:root {
+  --bg-main: #f4f6fb;
+  --bg-content: #ffffff;
+  --text-heading: #0d1117;
+  --text-body: #3d4a5c;
+  --border-light: #e8ecf2;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-main);
+  font-family: "DM Sans", sans-serif;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}

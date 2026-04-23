@@ -1,0 +1,30 @@
+.dashboard-content {
+  background-color: #eef7f0;
+  padding: 30px;
+}
+
+.card-table {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.thead-futsal th {
+  background-color: #198754 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+tbody tr td {
+  background-color: #ffffff;
+}
+
+tbody tr:hover td {
+  background-color: #f1fdf7;
+}
+
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}

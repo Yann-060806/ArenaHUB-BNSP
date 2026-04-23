@@ -1,0 +1,51 @@
+.booking-hero {
+  background: linear-gradient(135deg, #198754, #157347);
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.booking-card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.booking-img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.booking-form {
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.total-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-booking {
+  background: linear-gradient(135deg, #198754, #157347);
+  border: none;
+  font-weight: 600;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+.btn-booking:hover {
+  transform: scale(1.03);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}

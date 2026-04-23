@@ -1,0 +1,22 @@
+.login-page {
+  background-color: #f5f6fa;
+}
+
+.login-left {
+  background: linear-gradient(135deg, #198754, #146c43);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.login-card .form-control {
+  border-radius: 8px;
+}
+
+.login-card button {
+  border-radius: 8px;
+}

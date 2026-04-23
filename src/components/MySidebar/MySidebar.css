@@ -1,0 +1,208 @@
+:root {
+  --sidebar-expanded: 260px;
+  --sidebar-collapsed: 72px;
+  --bg-sidebar: #0d1117;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.07);
+  --accent: #00e5a0;
+  --accent-dim: rgba(0, 229, 160, 0.12);
+  --text-primary: #f0f6ff;
+  --text-muted: #6b7a8d;
+  --border: rgba(255, 255, 255, 0.06);
+  --active-bg: rgba(0, 229, 160, 0.15);
+  --active-border: #00e5a0;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-wrapper {
+  width: var(--sidebar-expanded);
+  min-height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  transition: width var(--transition);
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  font-family: "monserat";
+  z-index: 100;
+}
+
+.sidebar-wrapper.collapsed {
+  width: var(--sidebar-collapsed);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 20px 20px;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid var(--border);
+  min-height: 80px;
+  overflow: hidden;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 160, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+
+.sidebar-wrapper.collapsed .logo-text,
+.sidebar-wrapper.collapsed .logo-sub {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 22px;
+  right: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 200;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+  font-size: 12px;
+}
+
+.sidebar-toggle:hover {
+  background: var(--accent);
+  color: #0d1117;
+  border-color: var(--accent);
+}
+
+.sidebar-wrapper.collapsed .sidebar-toggle {
+  transform: rotate(180deg);
+}
+
+.sidebar-section-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 20px 20px 8px;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+
+.sidebar-wrapper.collapsed .sidebar-section-label {
+  opacity: 0;
+}
+
+.sidebar-nav {
+  padding: 8px 12px;
+  flex: 1;
+}
+
+.sidebar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  color: var(--text-muted) !important;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  transition:
+    background var(--transition),
+    color var(--transition);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-nav .nav-link:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--text-primary) !important;
+}
+
+.sidebar-nav .nav-link.active {
+  background: var(--active-bg);
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.sidebar-nav .nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--active-border);
+}
+
+.nav-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+  white-space: nowrap;
+}
+
+.sidebar-wrapper.collapsed .nav-label {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+}
+
+.sidebar-wrapper.collapsed .nav-link {
+  justify-content: center;
+}
+
+.sidebar-wrapper.collapsed .nav-link .nav-icon {
+  width: auto;
+}

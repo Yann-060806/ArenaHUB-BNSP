@@ -1,0 +1,24 @@
+.lapangan-hero {
+  background: linear-gradient(135deg, #198754, #157347);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+
+.lapangan-hero h2 {
+  font-weight: bold;
+}
+
+.search-box {
+  max-width: 400px;
+  margin: 20px auto 0;
+}
+
+.search-box input {
+  border-radius: 30px;
+  padding: 12px 20px;
+  border: none;
+}

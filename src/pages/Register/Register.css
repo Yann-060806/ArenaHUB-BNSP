@@ -1,0 +1,19 @@
+.register-page {
+  background-color: #f5f6fa;
+}
+
+.register-right {
+  background: linear-gradient(135deg, #198754, #146c43);
+}
+
+.register-card {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.register-card .form-control {
+  border-radius: 8px;
+}

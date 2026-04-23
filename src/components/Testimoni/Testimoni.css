@@ -1,0 +1,54 @@
+.testimoni-section {
+  padding: 80px 0;
+  background: #f8f9fa;
+}
+
+.testimoni-card {
+  border: none;
+  border-radius: 15px;
+  text-align: center;
+  padding: 20px;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.testimoni-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: auto;
+  background: #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.komentar {
+  margin-top: 10px;
+  color: #555;
+  font-style: italic;
+}
+
+.testi {
+  font-size: 32px;
+  font-weight: 700;
+  color: #198754;
+}
+
+.rating {
+  margin-top: 10px;
+}
