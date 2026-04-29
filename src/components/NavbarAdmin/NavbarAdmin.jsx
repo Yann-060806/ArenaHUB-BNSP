@@ -8,7 +8,7 @@ import "./NavbarAdmin.css";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
 
-const NavbarAdmin = () => {
+const NavbarAdmin = ({ search, setSearch }) => {
   const [username, setUsername] = useState("");
   const navigate = useNavigate();
 
@@ -23,7 +23,7 @@ const NavbarAdmin = () => {
       const decoded = jwtDecode(token);
       setUsername(decoded.username);
     } catch (error) {
-      console.log(error.response);
+      console.log(error);
     }
   };
 
@@ -38,9 +38,12 @@ const NavbarAdmin = () => {
           <InputGroup.Text className="search-icon">
             <FaSearch />
           </InputGroup.Text>
+
           <Form.Control
             placeholder="Search..........."
             className="search-input"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </InputGroup>
       </Form>

@@ -11,6 +11,8 @@ const BookingUser = () => {
   const navigate = useNavigate();
   const { lapanganId } = useParams();
 
+  const userId = localStorage.getItem("userId"); // 🔥 WAJIB ADA
+
   const [lapangan, setLapangan] = useState(null);
   const [tanggal, setTanggal] = useState("");
   const [jamMulai, setJamMulai] = useState("");
@@ -18,10 +20,12 @@ const BookingUser = () => {
   const [totalHarga, setTotalHarga] = useState(0);
 
   useEffect(() => {
+    if (!lapanganId) return;
+
     const getDetailLapangan = async () => {
       try {
         const res = await axiosInstance.get(`/lapangan/cari/${lapanganId}`);
-        setLapangan(res.data.data);
+        setLapangan(res.data?.data || null);
       } catch (err) {
         console.log(err);
       }
@@ -32,8 +36,8 @@ const BookingUser = () => {
 
   useEffect(() => {
     if (jamMulai && jamSelesai && lapangan) {
-      const mulai = parseInt(jamMulai.split(":")[0]);
-      const selesai = parseInt(jamSelesai.split(":")[0]);
+      const mulai = Number(jamMulai.split(":")[0]);
+      const selesai = Number(jamSelesai.split(":")[0]);
 
       if (selesai > mulai) {
         const durasi = selesai - mulai;
@@ -49,16 +53,19 @@ const BookingUser = () => {
 
     try {
       await axiosInstance.post("/booking/tambah", {
-        lapanganId,
+        userId: Number(userId),
+        lapanganId: Number(lapanganId),
         tanggal,
         jam_mulai: jamMulai,
         jam_selesai: jamSelesai,
+        total_harga: totalHarga,
+        status: "menunggu",
       });
 
       alert("Booking berhasil!");
       navigate("/booking/saya");
     } catch (err) {
-      console.log(err);
+      console.log(err?.response || err);
       alert("Gagal booking");
     }
   };
@@ -85,7 +92,7 @@ const BookingUser = () => {
               <h4>{lapangan.nama_lapangan}</h4>
 
               <p className="text-muted">
-                <FaMapMarkerAlt /> {lapangan.lokasi}
+                <FaMapMarkerAlt /> {lapangan.kecamatan}, {lapangan.kota}
               </p>
 
               <h5 className="text-success">
@@ -121,7 +128,14 @@ const BookingUser = () => {
                   onChange={(e) => setJamMulai(e.target.value)}
                   required
                 >
-                  <option value="">-- Pilih Jam Mulai --</option>
+                  <option value="" hidden>-- Pilih Jam Mulai --</option>
+                  <option>01:00</option>
+                  <option>02:00</option>
+                  <option>03:00</option>
+                  <option>04:00</option>
+                  <option>05:00</option>
+                  <option>06:00</option>
+                  <option>07:00</option>
                   <option>08:00</option>
                   <option>09:00</option>
                   <option>10:00</option>
@@ -140,11 +154,18 @@ const BookingUser = () => {
                   required
                 >
                   <option value="">-- Pilih Jam Selesai --</option>
-                  <option>09:00</option>
-                  <option>10:00</option>
-                  <option>11:00</option>
-                  <option>12:00</option>
                   <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                  <option>18:00</option>
+                  <option>19:00</option>
+                  <option>20:00</option>
+                  <option>21:00</option>
+                  <option>22:00</option>
+                  <option>23:00</option>
+                  <option>00:00</option>
                 </Form.Select>
               </Form.Group>
 

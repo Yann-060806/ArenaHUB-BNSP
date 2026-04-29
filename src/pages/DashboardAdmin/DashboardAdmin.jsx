@@ -110,56 +110,68 @@ const DashboardAdmin = () => {
       </h3>
       <Row className="mb-4 g-3">
         <Col md={3}>
-          <Card className="p-3 shadow-sm border-0 rounded-4 bg-primary text-white">
+          <Card
+            className="p-3 shadow-sm border-0 rounded-4"
+            style={{ background: "#eef2ff", borderLeft: "5px solid #4f46e5" }}
+          >
             <div className="d-flex align-items-center">
-              <div className="me-3 fs-1">
+              <div className="me-3 fs-1" style={{ color: "#4f46e5" }}>
                 <MdOutlinePendingActions />
               </div>
               <div>
-                <h6 className="mb-1">Total Booking</h6>
-                <h3 className="mb-0 fw-bold">{kpi.total}</h3>
+                <h6 className="mb-1 text-muted fw-bold" style={{ fontSize: "13px" }}>TOTAL BOOKING</h6>
+                <h3 className="mb-0 fw-bold" style={{ color: "#1e1b4b" }}>{kpi.total}</h3>
               </div>
             </div>
           </Card>
         </Col>
 
         <Col md={3}>
-          <Card className="p-3 shadow-sm border-0 rounded-4 bg-warning text-light">
+          <Card
+            className="p-3 shadow-sm border-0 rounded-4"
+            style={{ background: "#fffbeb", borderLeft: "5px solid #d97706" }}
+          >
             <div className="d-flex align-items-center">
-              <div className="me-3 fs-1">
+              <div className="me-3 fs-1" style={{ color: "#d97706" }}>
                 <MdOutlinePendingActions />
               </div>
               <div>
-                <h6 className="mb-1">Menunggu</h6>
-                <h3 className="mb-0 fw-bold">{kpi.menunggu}</h3>
+                <h6 className="mb-1 text-muted fw-bold" style={{ fontSize: "13px" }}>MENUNGGU</h6>
+                <h3 className="mb-0 fw-bold" style={{ color: "#78350f" }}>{kpi.menunggu}</h3>
               </div>
             </div>
           </Card>
         </Col>
 
         <Col md={3}>
-          <Card className="p-3 shadow-sm border-0 rounded-4 bg-success text-white">
+          <Card
+            className="p-3 shadow-sm border-0 rounded-4"
+            style={{ background: "#f0fdf4", borderLeft: "5px solid #16a34a" }}
+          >
             <div className="d-flex align-items-center">
-              <div className="me-3 fs-1">
+              <div className="me-3 fs-1" style={{ color: "#16a34a" }}>
                 <MdOutlinePendingActions />
               </div>
               <div>
-                <h6 className="mb-1">Disetujui</h6>
-                <h3 className="mb-0 fw-bold">{kpi.disetujui}</h3>
+                <h6 className="mb-1 text-muted fw-bold" style={{ fontSize: "13px" }}>DISETUJUI</h6>
+                <h3 className="mb-0 fw-bold" style={{ color: "#14532d" }}>{kpi.disetujui}</h3>
               </div>
             </div>
           </Card>
         </Col>
 
         <Col md={3}>
-          <Card className="p-3 shadow-sm border-0 rounded-4 bg-danger text-white">
+          <Card
+            className="p-3 shadow-sm border-0 rounded-4"
+            style={{ background: "#fef2f2", borderLeft: "5px solid #dc2626" }}
+          >
             <div className="d-flex align-items-center">
-              <div className="me-3 fs-1">
+              <div className="me-3 fs-1" style={{ color: "#dc2626" }}>
                 <MdOutlinePendingActions />
               </div>
               <div>
-                <h6 className="mb-1">Ditolak</h6>
-                <h3 className="mb-0 fw-bold">{kpi.ditolak}</h3>
+                <h6 className="mb-1 text-muted fw-bold" style={{ fontSize: "13px" }}>DITOLAK</h6>
+                <h3 className="mb-0 fw-bold" style={{ color: "#7f1d1d" }}>{kpi.ditolak}</h3>
               </div>
             </div>
           </Card>
@@ -234,41 +246,61 @@ const DashboardAdmin = () => {
         </ResponsiveContainer>
       </Card>
 
-      <Card className="p-3 shadow-sm">
+      <Card className="p-4 shadow-sm border-0 rounded-4">
         <h5
           style={{
             fontFamily: "monserat",
             fontWeight: "bold",
-            fontSize: "25px",
-            color: "#030303ff",
+            fontSize: "22px",
+            color: "#1a1d21",
+            marginBottom: "20px",
           }}
         >
-          {" "}
           Booking Terbaru
         </h5>
 
-        <Table striped>
+        <Table hover responsive className="mb-0">
           <thead>
             <tr>
-              <th className="bg-success text-white">User</th>
-              <th className="bg-success text-white">Lapangan</th>
-              <th className="bg-success text-white">Tanggal</th>
-              <th className="bg-success text-white">Jam</th>
-              <th className="bg-success text-white">Status</th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">No</th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">User</th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">
+                Lapangan
+              </th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">
+                Tanggal
+              </th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">Jam</th>
+              <th className="bg-light text-muted fw-bold border-0 py-3">
+                Status
+              </th>
             </tr>
           </thead>
 
           <tbody>
-            {booking.slice(0, 10).map((item) => (
-              <tr key={item.id}>
-                <td>{userName(item.userId)}</td>
-                <td>{lapanganName(item.lapanganId)}</td>
-                <td>{item.tanggal}</td>
-                <td>
+            {booking.slice(0, 10).map((item, index) => (
+              <tr key={item.id} className="align-middle">
+                <td className="border-light py-3">{index + 1}</td>
+                <td className="border-light py-3 fw-bold text-dark">
+                  {userName(item.userId)}
+                </td>
+                <td className="border-light py-3">
+                  {lapanganName(item.lapanganId)}
+                </td>
+                <td className="border-light py-3 text-muted">
+                  {new Date(item.tanggal).toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </td>
+                <td className="border-light py-3 text-muted">
                   {item.jam_mulai} - {item.jam_selesai}
                 </td>
-                <td>
+                <td className="border-light py-3">
                   <Badge
+                    pill
+                    className="px-3 py-2"
                     bg={
                       item.status === "menunggu"
                         ? "warning"
@@ -279,7 +311,7 @@ const DashboardAdmin = () => {
                             : "secondary"
                     }
                   >
-                    {item.status}
+                    {item.status.toUpperCase()}
                   </Badge>
                 </td>
               </tr>

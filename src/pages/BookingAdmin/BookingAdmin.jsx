@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { Button, Badge } from "react-bootstrap";
 import Table from "react-bootstrap/Table";
 import axiosInstance from "../../utils/axiosInstance";
@@ -9,6 +10,7 @@ const BookingAdmin = () => {
   const [booking, setBooking] = useState([]);
   const [users, setUsers] = useState([]);
   const [lapangan, setLapangan] = useState([]);
+  const { search } = useOutletContext();
 
   const getAllBooking = async () => {
     try {
@@ -64,6 +66,8 @@ const BookingAdmin = () => {
         return <Badge bg="warning">Menunggu</Badge>;
       case "disetujui":
         return <Badge bg="success">Disetujui</Badge>;
+      case "dibayar":
+        return <Badge bg="primary">Dibayar</Badge>;
       case "ditolak":
         return <Badge bg="danger">Ditolak</Badge>;
       case "selesai":
@@ -176,6 +180,13 @@ const BookingAdmin = () => {
     }
   };
 
+  const filteredBooking = booking.filter((item) => {
+    const uName = userName(item.userId).toLowerCase();
+    const lName = lapanganName(item.lapanganId).toLowerCase();
+    const query = (search || "").toLowerCase();
+    return uName.includes(query) || lName.includes(query);
+  });
+
   return (
     <div className="card-table">
       <h2
@@ -199,8 +210,8 @@ const BookingAdmin = () => {
         </thead>
 
         <tbody>
-          {booking.length > 0 ? (
-            booking.map((item, index) => (
+          {filteredBooking.length > 0 ? (
+            filteredBooking.map((item, index) => (
               <tr key={item.id}>
                 <td>{index + 1}</td>
                 <td>{userName(item.userId)}</td>
@@ -235,7 +246,9 @@ const BookingAdmin = () => {
                     variant="outline-success"
                     size="sm"
                     onClick={() => handleSelesai(item.id)}
-                    disabled={item.status !== "disetujui"}
+                    disabled={
+                      item.status !== "disetujui" && item.status !== "dibayar"
+                    }
                   >
                     Selesai
                   </Button>
@@ -244,8 +257,8 @@ const BookingAdmin = () => {
             ))
           ) : (
             <tr>
-              <td colSpan={8} className="text-center">
-                Tidak ada data booking
+              <td colSpan={8} className="text-center py-4">
+                <div className="text-muted">Data booking tidak ditemukan</div>
               </td>
             </tr>
           )}

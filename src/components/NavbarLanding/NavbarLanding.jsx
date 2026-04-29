@@ -10,7 +10,7 @@ const NavbarLanding = () => {
     <Navbar expand="lg" className="navbar-landing fixed-top">
       <Container>
         <Navbar.Brand href="#top" className="brand">
-          ⚽ ArenaHub
+          ArenaHub
         </Navbar.Brand>
 
         <Navbar.Toggle />

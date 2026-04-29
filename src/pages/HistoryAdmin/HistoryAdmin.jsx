@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { Table, Badge, Spinner } from "react-bootstrap";
 import axiosInstance from "../../utils/axiosInstance";
+import { useOutletContext } from "react-router-dom";
 
 const HistoryAdmin = () => {
   const [history, setHistory] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [lapangan, setLapangan] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { search } = useOutletContext();
 
   const getHistory = async () => {
     try {
-      const res = await axiosInstance.get("/booking/history/admin");
-      const filtered = res.data.data.filter((item) =>
+      const res = await axiosInstance.get("/booking");
+      const filtered = (res.data.data || []).filter((item) =>
         ["selesai", "ditolak"].includes(item.status),
       );
       setHistory(filtered);
@@ -20,9 +24,46 @@ const HistoryAdmin = () => {
     }
   };
 
+  const getUsers = async () => {
+    try {
+      const res = await axiosInstance.get("users");
+      setUsers(res.data.data || []);
+    } catch (err) {
+      console.log(err.response);
+    }
+  };
+
+  const getLapangan = async () => {
+    try {
+      const res = await axiosInstance.get("lapangan");
+      setLapangan(res.data.data || []);
+    } catch (err) {
+      console.log(err.response);
+    }
+  };
+
   useEffect(() => {
     getHistory();
+    getUsers();
+    getLapangan();
   }, []);
+
+  const userName = (id) => {
+    const user = users.find((u) => u.id === id);
+    return user ? user.nama : "-";
+  };
+
+  const lapanganName = (id) => {
+    const lap = lapangan.find((l) => l.id === id);
+    return lap ? lap.nama_lapangan : "-";
+  };
+
+  const filteredHistory = history.filter((item) => {
+    const uName = userName(item.userId).toLowerCase();
+    const lName = lapanganName(item.lapanganId).toLowerCase();
+    const query = search.toLowerCase();
+    return uName.includes(query) || lName.includes(query);
+  });
 
   return (
     <div className="card-table">
@@ -52,12 +93,12 @@ const HistoryAdmin = () => {
           </thead>
 
           <tbody>
-            {history.length > 0 ? (
-              history.map((item, index) => (
+            {filteredHistory.length > 0 ? (
+              filteredHistory.map((item, index) => (
                 <tr key={item.id}>
                   <td>{index + 1}</td>
-                  <td>{item.user?.nama || "-"}</td>
-                  <td>{item.lapangan?.nama_lapangan || "-"}</td>
+                  <td>{userName(item.userId)}</td>
+                  <td>{lapanganName(item.lapanganId)}</td>
                   <td>{item.tanggal}</td>
                   <td>{item.jam_mulai}</td>
                   <td>{item.jam_selesai}</td>
@@ -78,8 +119,8 @@ const HistoryAdmin = () => {
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="text-center">
-                  Belum ada history booking
+                <td colSpan={7} className="text-center py-4">
+                  <div className="text-muted">Data riwayat tidak ditemukan</div>
                 </td>
               </tr>
             )}

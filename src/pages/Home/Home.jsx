@@ -12,7 +12,7 @@ const Home = () => {
 
       <HeroHome />
 
-      <div className="lapangan-section">
+      <div id="lapangan-section" className="lapangan-section">
         <div className="text-center mb-3">
           <h2 className="lapangan-title">Lapangan Terdekat</h2>
           <p className="lapangan-subtitle">

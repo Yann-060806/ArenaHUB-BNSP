@@ -14,8 +14,10 @@ const DashboardLayout = () => {
         collapsed={sidebarCollapsed}
         onToggle={() => setSidebarCollapsed((prev) => !prev)}
       />
+
       <div className="dashboard-main">
         <NavbarAdmin search={search} setSearch={setSearch} />
+
         <main className="dashboard-content">
           <Outlet context={{ search }} />
         </main>

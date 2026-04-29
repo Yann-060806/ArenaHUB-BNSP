@@ -7,7 +7,7 @@ import { FaFutbol } from "react-icons/fa";
 import "./Login.css";
 
 const Login = () => {
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [errorUsername, setErrorUsername] = useState("");
@@ -30,7 +30,7 @@ const Login = () => {
       const response = await axios.post(
         "https://zaul.petik.or.id/api/auth/login",
         {
-          username,
+          email,
           password,
         },
       );
@@ -54,7 +54,7 @@ const Login = () => {
 
       const message = error.response?.data?.message || "";
 
-      if (message.toLowerCase().includes("username")) {
+      if (message.toLowerCase().includes("email")) {
         setErrorUsername(message);
       } else if (message.toLowerCase().includes("password")) {
         setErrorPassword(message);
@@ -114,13 +114,13 @@ const Login = () => {
                 )}
 
                 <Form.Group className="mb-3">
-                  <Form.Label>Username</Form.Label>
+                  <Form.Label>Email</Form.Label>
                   <Form.Control
                     type="text"
-                    placeholder="Masukkan username"
-                    value={username}
+                    placeholder="Masukkan email"
+                    value={email}
                     onChange={(e) => {
-                      setUsername(e.target.value);
+                      setEmail(e.target.value);
                       setErrorUsername("");
                     }}
                   />

@@ -6,9 +6,11 @@ import axiosInstance from "../../utils/axiosInstance";
 import { IoMdFootball } from "react-icons/io";
 import { LiaStarSolid } from "react-icons/lia";
 import heroHome from "../../assets/heroHome.jpeg";
+import { useNavigate } from "react-router-dom";
 
 const HeroHome = () => {
   const [lapangan, setLapangan] = useState([]);
+  const navigate = useNavigate();
 
   const getLapangan = async () => {
     try {
@@ -39,20 +41,23 @@ const HeroHome = () => {
               mudah.
             </p>
 
-            <div className="hero-home-search">
-              <Form.Control type="text" placeholder="Cari lapangan..." />
-              <Button>
-                <FaSearch />
-              </Button>
-            </div>
-            <div className="hero-stats">
+            <div className="hero-stats mb-4">
               <span>
-                <IoMdFootball size={20} /> {totLapangan} + Lapangan
+                <IoMdFootball size={20} className="text-success" /> {totLapangan} + Lapangan
               </span>
               <span>
-                <LiaStarSolid size={20} /> Rating 4.9
+                <LiaStarSolid size={20} className="text-warning" /> Rating 4.9
               </span>
             </div>
+
+            <Button 
+              variant="success" 
+              size="lg" 
+              className="rounded-pill px-5 py-3 shadow-lg fw-bold"
+              onClick={() => navigate("/lapangan")}
+            >
+              Mulai Booking Sekarang
+            </Button>
           </Col>
 
           <Col md={5} className="text-center mt-4 mt-md-0">

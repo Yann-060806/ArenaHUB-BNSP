@@ -23,7 +23,7 @@ const Users = () => {
   };
 
   const filterData = user.filter((lap) => {
-    return lap.username?.toLowerCase().includes(search.toLowerCase());
+    return lap.nama?.toLowerCase().includes(search.toLowerCase());
   });
 
   const ITEM_PER_PAGE = 10;
@@ -61,14 +61,15 @@ const Users = () => {
       >
         Daftar Users
       </h2>
-      <div className="d-flex justify-content-end">
+      <div className="text-end mb-3">
         <Button
           as={NavLink}
           to={"/dashboard/users/add"}
           variant="success"
-          className="p-2"
+          className="px-4 py-2 fw-bold"
+          style={{ width: "fit-content" }}
         >
-          <FaPlusCircle /> Tambah User
+          <FaPlusCircle className="me-2" /> Tambah User
         </Button>
       </div>
       <Table striped bordered hover size="lg" className="mt-4 table">
@@ -76,37 +77,46 @@ const Users = () => {
           <tr>
             <th>No</th>
             <th>Nama</th>
-            <th>Username</th>
+            <th>Email</th>
             <th>Role</th>
             <th>Aksi</th>
           </tr>
         </thead>
         <tbody>
-          {paginatedData.map((u, index) => (
-            <tr key={index}>
-              <td>{(currentpage - 1) * ITEM_PER_PAGE + index + 1}</td>
-              <td>{u.nama}</td>
-              <td>{u.username}</td>
-              <td>{u.role}</td>
-              <td>
-                <Button
-                  variant="outline-primary"
-                  className="me-2"
-                  size="sm"
-                  onClick={() => handleEdit(u.id)}
-                >
-                  Edit
-                </Button>
-                <Button
-                  variant="outline-danger"
-                  size="sm"
-                  onClick={() => handleDelete(u.id)}
-                >
-                  Delete
-                </Button>
+          {filterData.length > 0 ? (
+            paginatedData.map((u, index) => (
+              <tr key={index}>
+                <td>{(currentpage - 1) * ITEM_PER_PAGE + index + 1}</td>
+                <td>{u.nama}</td>
+                <td>{u.email}</td>
+                <td>{u.role}</td>
+                <td>
+                  <div className="d-flex gap-2">
+                    <Button
+                      variant="outline-primary"
+                      size="sm"
+                      onClick={() => handleEdit(u.id)}
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      variant="outline-danger"
+                      size="sm"
+                      onClick={() => handleDelete(u.id)}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan={5} className="text-center py-4">
+                <div className="text-muted">Data user tidak ditemukan</div>
               </td>
             </tr>
-          ))}
+          )}
         </tbody>
       </Table>
       {totalPages > 1 && (

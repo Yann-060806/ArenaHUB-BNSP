@@ -13,29 +13,38 @@ const LapanganUser = () => {
     <>
       <MyNavbar />
 
-      <Container fluid className="lapangan-page">
+      <div className="lapangan-page">
         <div className="lapangan-hero">
-          <h2>
-            <MdStadium size={50} /> Temukan Lapangan Terbaik
-          </h2>
+          <div className="hero-content">
+            <MdStadium size={60} className="hero-icon mb-3" />
+            <h2 className="fw-800">Temukan Lapangan Terbaik</h2>
+            <p className="hero-subtitle">
+              Pilih jadwal terbaik dan mulai booking lapangan favoritmu dengan
+              mudah.
+            </p>
 
-          <p>Booking lapangan futsal favoritmu dengan mudah dan cepat</p>
-
-          <div className="search-box">
-            <input
-              type="text"
-              placeholder="Cari lapangan..."
-              className="form-control"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <div className="search-wrapper">
+              <div className="search-box-custom">
+                <input
+                  type="text"
+                  placeholder="Cari nama lapangan..."
+                  className="search-input-field"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
-        <CardLapangan search={search} />
-      </Container>
-
-      <Footer />
+        <div className="lapangan-list-section py-5">
+          <Container>
+            <CardLapangan search={search} />
+          </Container>
+        </div>
+        
+        <Footer />
+      </div>
     </>
   );
 };

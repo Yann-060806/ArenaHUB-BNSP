@@ -20,11 +20,11 @@ const MySidebar = ({ collapsed, onToggle }) => {
 
       <div className="sidebar-logo">
         <div className="logo-icon">
-          <IoFootball className="text-light" style={{ fontSize: "30px" }} />
+          <IoFootball style={{ color: "#ffffff" }} />
         </div>
         <div>
           <h5 className="logo-text mb-0">ArenaHub</h5>
-          <small className="logo-sub">Futsal Booking</small>
+          <small className="logo-sub">Futsal Booking System</small>
         </div>
       </div>
 

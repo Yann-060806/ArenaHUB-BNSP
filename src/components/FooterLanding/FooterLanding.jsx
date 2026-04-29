@@ -9,7 +9,7 @@ const FooterLanding = () => {
       <Container>
         <Row className="gy-4">
           <Col md={4}>
-            <h5 className="brand">⚽ ArenaHub</h5>
+            <h5 className="brand"> ArenaHub</h5>
             <p className="desc">
               Platform booking lapangan futsal modern, cepat, dan mudah.
             </p>
