@@ -4,6 +4,7 @@ import { Button, Col, Container, Row } from "react-bootstrap";
 import { FaFileAlt } from "react-icons/fa";
 import Form from "react-bootstrap/Form";
 import axios from "axios";
+import Swal from "sweetalert2";
 import axiosInstance from "../../utils/axiosInstance";
 import img from "../../assets/editLapangan.svg";
 
@@ -24,6 +25,9 @@ const EditLapangan = () => {
   const [selectedProvince, setSelectedProvince] = useState("");
   const [selectedRegency, setSelectedRegency] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
+
+  const [serverErrors, setServerErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   const { id } = useParams();
 
@@ -85,6 +89,8 @@ const EditLapangan = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setServerErrors({});
+    setLoading(true);
 
     try {
       const formData = new FormData();
@@ -102,11 +108,36 @@ const EditLapangan = () => {
 
       await axiosInstance.patch(`/lapangan/ubah/${id}`, formData);
 
+      Swal.fire({
+        icon: "success",
+        title: "Berhasil",
+        text: "Lapangan berhasil diperbarui",
+        confirmButtonColor: "#198754",
+      });
+
       navigate(-1);
     } catch (error) {
-      console.log(error.response);
+      const errorData = error.response?.data;
+      if (errorData?.data && Array.isArray(errorData.data)) {
+        const formattedErrors = {};
+        errorData.data.forEach((err) => {
+          formattedErrors[err.field] = err.message;
+        });
+        setServerErrors(formattedErrors);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: errorData?.message || "Terjadi kesalahan saat memperbarui lapangan",
+          confirmButtonColor: "#198754",
+        });
+      }
+    } finally {
+      setLoading(false);
     }
   };
+
+  const getError = (field) => serverErrors[field];
 
   return (
     <div>
@@ -127,19 +158,24 @@ const EditLapangan = () => {
         <Row>
           <Col md={6}>
             <Form onSubmit={handleSubmit}>
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Nama Lapangan</Form.Label>
                 <Form.Control
                   type="text"
                   value={namaLapangan}
+                  isInvalid={!!getError("nama_lapangan")}
                   onChange={(e) => setNamaLapangan(e.target.value)}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("nama_lapangan")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Provinsi</Form.Label>
                 <Form.Select
                   value={selectedProvince}
+                  isInvalid={!!getError("provinsi_id")}
                   onChange={(e) => setSelectedProvince(e.target.value)}
                 >
                   <option value="">Pilih Provinsi</option>
@@ -149,12 +185,16 @@ const EditLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("provinsi_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Kota</Form.Label>
                 <Form.Select
                   value={selectedRegency}
+                  isInvalid={!!getError("kota_id")}
                   onChange={(e) => setSelectedRegency(e.target.value)}
                 >
                   <option value="">Pilih Kota</option>
@@ -164,12 +204,16 @@ const EditLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("kota_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Kecamatan</Form.Label>
                 <Form.Select
                   value={selectedDistrict}
+                  isInvalid={!!getError("kecamatan_id")}
                   onChange={(e) => setSelectedDistrict(e.target.value)}
                 >
                   <option value="">Pilih Kecamatan</option>
@@ -179,24 +223,35 @@ const EditLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("kecamatan_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Alamat</Form.Label>
                 <Form.Control
                   type="text"
                   value={alamat}
+                  isInvalid={!!getError("alamat")}
                   onChange={(e) => setAlamat(e.target.value)}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("alamat")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Harga</Form.Label>
                 <Form.Control
                   type="number"
                   value={harga}
+                  isInvalid={!!getError("harga")}
                   onChange={(e) => setHarga(e.target.value)}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("harga")}
+                </Form.Control.Feedback>
               </Form.Group>
 
               <Form.Group>
@@ -213,8 +268,8 @@ const EditLapangan = () => {
                 Batal
               </Button>
 
-              <Button className="mt-3" variant="success" type="submit">
-                <FaFileAlt /> Simpan
+              <Button className="mt-3" variant="success" type="submit" disabled={loading}>
+                {loading ? "Menyimpan..." : <><FaFileAlt /> Simpan</>}
               </Button>
             </Form>
           </Col>

@@ -4,12 +4,13 @@ import Form from "react-bootstrap/Form";
 import { FaFileAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import Swal from "sweetalert2";
 import axiosInstance from "../../utils/axiosInstance";
 import img from "../../assets/addLapangan.svg";
 
 const AddLapangan = () => {
   const [namaLapangan, setNamaLapangan] = useState("");
-  const [harga, setHarga] = useState(0);
+  const [harga, setHarga] = useState("");
   const [alamat, setAlamat] = useState("");
 
   const [foto, setFoto] = useState(null);
@@ -22,6 +23,9 @@ const AddLapangan = () => {
   const [selectedProvince, setSelectedProvince] = useState("");
   const [selectedRegency, setSelectedRegency] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
+
+  const [serverErrors, setServerErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
@@ -66,10 +70,28 @@ const AddLapangan = () => {
     const file = e.target.files[0];
     setFoto(file);
     setPreview(URL.createObjectURL(file));
+    setServerErrors((prev) => ({ ...prev, foto: null }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setServerErrors({});
+
+    const errors = {};
+    if (!namaLapangan) errors.nama_lapangan = "Nama lapangan wajib diisi";
+    if (!selectedProvince) errors.provinsi_id = "Provinsi wajib diisi";
+    if (!selectedRegency) errors.kota_id = "Kota wajib diisi";
+    if (!selectedDistrict) errors.kecamatan_id = "Kecamatan wajib diisi";
+    if (!alamat) errors.alamat = "Alamat wajib diisi";
+    if (!harga) errors.harga = "Harga wajib diisi";
+    if (!foto) errors.foto = "Foto wajib diisi";
+
+    if (Object.keys(errors).length > 0) {
+      setServerErrors(errors);
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const payload = {
@@ -87,15 +109,44 @@ const AddLapangan = () => {
         formData.append(key, payload[key]);
       });
 
-      formData.append("foto", foto);
+      if (foto) {
+        formData.append("foto", foto);
+      }
 
       await axiosInstance.post("/lapangan/tambah", formData);
 
+      Swal.fire({
+        icon: "success",
+        title: "Berhasil",
+        text: "Lapangan berhasil ditambahkan",
+        confirmButtonColor: "#198754",
+      });
+
       navigate(-1);
     } catch (error) {
-      console.log(error.response);
+      const errorData = error.response?.data;
+      const errorsArray = errorData?.data || errorData?.errors;
+
+      if (Array.isArray(errorsArray)) {
+        const formattedErrors = {};
+        errorsArray.forEach((err) => {
+          formattedErrors[err.field] = err.message;
+        });
+        setServerErrors(formattedErrors);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: errorData?.message || "Terjadi kesalahan saat menambah lapangan",
+          confirmButtonColor: "#198754",
+        });
+      }
+    } finally {
+      setLoading(false);
     }
   };
+
+  const getError = (field) => serverErrors[field];
 
   return (
     <div>
@@ -120,19 +171,33 @@ const AddLapangan = () => {
 
           <Col md={6}>
             <Form onSubmit={handleSubmit}>
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Nama Lapangan</Form.Label>
                 <Form.Control
                   type="text"
-                  onChange={(e) => setNamaLapangan(e.target.value)}
+                  isInvalid={!!getError("nama_lapangan")}
+                  onChange={(e) => {
+                    setNamaLapangan(e.target.value);
+                    setServerErrors((prev) => ({
+                      ...prev,
+                      nama_lapangan: null,
+                    }));
+                  }}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("nama_lapangan")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Provinsi</Form.Label>
                 <Form.Select
                   value={selectedProvince}
-                  onChange={(e) => setSelectedProvince(e.target.value)}
+                  isInvalid={!!getError("provinsi_id")}
+                  onChange={(e) => {
+                    setSelectedProvince(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, provinsi_id: null }));
+                  }}
                 >
                   <option value="">Pilih Provinsi</option>
                   {provinces.map((p) => (
@@ -141,13 +206,20 @@ const AddLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("provinsi_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Kota</Form.Label>
                 <Form.Select
                   value={selectedRegency}
-                  onChange={(e) => setSelectedRegency(e.target.value)}
+                  isInvalid={!!getError("kota_id")}
+                  onChange={(e) => {
+                    setSelectedRegency(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, kota_id: null }));
+                  }}
                   disabled={!selectedProvince}
                 >
                   <option value="">Pilih Kota</option>
@@ -157,13 +229,23 @@ const AddLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("kota_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Kecamatan</Form.Label>
                 <Form.Select
                   value={selectedDistrict}
-                  onChange={(e) => setSelectedDistrict(e.target.value)}
+                  isInvalid={!!getError("kecamatan_id")}
+                  onChange={(e) => {
+                    setSelectedDistrict(e.target.value);
+                    setServerErrors((prev) => ({
+                      ...prev,
+                      kecamatan_id: null,
+                    }));
+                  }}
                   disabled={!selectedRegency}
                 >
                   <option value="">Pilih Kecamatan</option>
@@ -173,29 +255,60 @@ const AddLapangan = () => {
                     </option>
                   ))}
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("kecamatan_id")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Alamat</Form.Label>
                 <Form.Control
                   type="text"
-                  onChange={(e) => setAlamat(e.target.value)}
+                  isInvalid={!!getError("alamat")}
+                  onChange={(e) => {
+                    setAlamat(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, alamat: null }));
+                  }}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("alamat")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Harga</Form.Label>
                 <Form.Control
                   type="number"
-                  onChange={(e) => setHarga(e.target.value)}
+                  isInvalid={!!getError("harga")}
+                  onChange={(e) => {
+                    setHarga(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, harga: null }));
+                  }}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("harga")}
+                </Form.Control.Feedback>
               </Form.Group>
 
-              <Form.Group>
+              <Form.Group className="mb-3">
                 <Form.Label>Foto</Form.Label>
-                <Form.Control type="file" onChange={handleChangeImg} />
+                <Form.Control
+                  type="file"
+                  isInvalid={!!getError("foto")}
+                  onChange={handleChangeImg}
+                />
+                <Form.Control.Feedback type="invalid">
+                  {getError("foto")}
+                </Form.Control.Feedback>
 
-                {preview && <img src={preview} alt="preview" width={220} />}
+                {preview && (
+                  <img
+                    src={preview}
+                    alt="preview"
+                    width={220}
+                    className="mt-2 rounded shadow-sm"
+                  />
+                )}
               </Form.Group>
 
               <div className="mt-4 d-flex gap-2">
@@ -207,8 +320,8 @@ const AddLapangan = () => {
                   Batal
                 </Button>
 
-                <Button variant="success" type="submit" className="px-4">
-                  <FaFileAlt /> Simpan
+                <Button variant="success" type="submit" className="px-4" disabled={loading}>
+                  {loading ? "Menyimpan..." : <><FaFileAlt /> Simpan</>}
                 </Button>
               </div>
             </Form>

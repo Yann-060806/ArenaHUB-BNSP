@@ -3,6 +3,7 @@ import { Container, Row, Col, Card, Form, Button } from "react-bootstrap";
 import { FaMapMarkerAlt, FaClock, FaCalendarAlt } from "react-icons/fa";
 import { useNavigate, useParams } from "react-router-dom";
 import "./BookingUser.css";
+import Swal from "sweetalert2";
 import MyNavbar from "../../components/MyNavbar/MyNavbar";
 import Footer from "../../components/Footer/Footer";
 import axiosInstance from "../../utils/axiosInstance";
@@ -18,6 +19,9 @@ const BookingUser = () => {
   const [jamMulai, setJamMulai] = useState("");
   const [jamSelesai, setJamSelesai] = useState("");
   const [totalHarga, setTotalHarga] = useState(0);
+
+  const [serverErrors, setServerErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!lapanganId) return;
@@ -50,6 +54,8 @@ const BookingUser = () => {
 
   const handleBooking = async (e) => {
     e.preventDefault();
+    setServerErrors({});
+    setLoading(true);
 
     try {
       await axiosInstance.post("/booking/tambah", {
@@ -62,13 +68,38 @@ const BookingUser = () => {
         status: "menunggu",
       });
 
-      alert("Booking berhasil!");
+      Swal.fire({
+        icon: "success",
+        title: "Booking Berhasil",
+        text: "Pesanan Anda sedang diproses",
+        confirmButtonColor: "#198754",
+      });
+
       navigate("/booking/saya");
-    } catch (err) {
-      console.log(err?.response || err);
-      alert("Gagal booking");
+    } catch (error) {
+      const errorData = error.response?.data;
+      const errorsArray = errorData?.data || errorData?.errors;
+
+      if (Array.isArray(errorsArray)) {
+        const formattedErrors = {};
+        errorsArray.forEach((err) => {
+          formattedErrors[err.field] = err.message;
+        });
+        setServerErrors(formattedErrors);
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Gagal",
+          text: errorData?.message || "Terjadi kesalahan saat booking",
+          confirmButtonColor: "#198754",
+        });
+      }
+    } finally {
+      setLoading(false);
     }
   };
+
+  const getError = (field) => serverErrors[field];
 
   if (!lapangan) {
     return <h3 className="text-center mt-5">Loading...</h3>;
@@ -114,9 +145,15 @@ const BookingUser = () => {
                 <Form.Control
                   type="date"
                   value={tanggal}
-                  onChange={(e) => setTanggal(e.target.value)}
-                  required
+                  isInvalid={!!getError("tanggal")}
+                  onChange={(e) => {
+                    setTanggal(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, tanggal: null }));
+                  }}
                 />
+                <Form.Control.Feedback type="invalid">
+                  {getError("tanggal")}
+                </Form.Control.Feedback>
               </Form.Group>
 
               <Form.Group className="mb-3">
@@ -125,8 +162,11 @@ const BookingUser = () => {
                 </Form.Label>
                 <Form.Select
                   value={jamMulai}
-                  onChange={(e) => setJamMulai(e.target.value)}
-                  required
+                  isInvalid={!!getError("jam_mulai")}
+                  onChange={(e) => {
+                    setJamMulai(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, jam_mulai: null }));
+                  }}
                 >
                   <option value="" hidden>-- Pilih Jam Mulai --</option>
                   <option>01:00</option>
@@ -141,7 +181,21 @@ const BookingUser = () => {
                   <option>10:00</option>
                   <option>11:00</option>
                   <option>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                  <option>18:00</option>
+                  <option>19:00</option>
+                  <option>20:00</option>
+                  <option>21:00</option>
+                  <option>22:00</option>
+                  <option>23:00</option>
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("jam_mulai")}
+                </Form.Control.Feedback>
               </Form.Group>
 
               <Form.Group className="mb-3">
@@ -150,10 +204,24 @@ const BookingUser = () => {
                 </Form.Label>
                 <Form.Select
                   value={jamSelesai}
-                  onChange={(e) => setJamSelesai(e.target.value)}
-                  required
+                  isInvalid={!!getError("jam_selesai")}
+                  onChange={(e) => {
+                    setJamSelesai(e.target.value);
+                    setServerErrors((prev) => ({ ...prev, jam_selesai: null }));
+                  }}
                 >
-                  <option value="">-- Pilih Jam Selesai --</option>
+                  <option value="" hidden>-- Pilih Jam Selesai --</option>
+                  <option>02:00</option>
+                  <option>03:00</option>
+                  <option>04:00</option>
+                  <option>05:00</option>
+                  <option>06:00</option>
+                  <option>07:00</option>
+                  <option>08:00</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
                   <option>13:00</option>
                   <option>14:00</option>
                   <option>15:00</option>
@@ -167,6 +235,9 @@ const BookingUser = () => {
                   <option>23:00</option>
                   <option>00:00</option>
                 </Form.Select>
+                <Form.Control.Feedback type="invalid">
+                  {getError("jam_selesai")}
+                </Form.Control.Feedback>
               </Form.Group>
 
               <div className="total-box mb-3">
@@ -174,9 +245,22 @@ const BookingUser = () => {
                 <h5>Rp {totalHarga.toLocaleString("id-ID")}</h5>
               </div>
 
-              <Button type="submit" className="btn-booking w-100">
-                Konfirmasi Booking
-              </Button>
+              <div className="d-flex gap-2">
+                <Button
+                  variant="outline-secondary"
+                  className="w-50"
+                  onClick={() => navigate(-1)}
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="submit"
+                  className="btn-booking w-50"
+                  disabled={loading}
+                >
+                  {loading ? "Memproses..." : "Konfirmasi Booking"}
+                </Button>
+              </div>
             </Form>
           </Card>
         </Col>

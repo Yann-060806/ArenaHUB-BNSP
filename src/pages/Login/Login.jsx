@@ -4,15 +4,14 @@ import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
 import { FaFutbol } from "react-icons/fa";
+import Swal from "sweetalert2";
 import "./Login.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const [errorUsername, setErrorUsername] = useState("");
-  const [errorPassword, setErrorPassword] = useState("");
-  const [successMsg, setSuccessMsg] = useState("");
+  const [serverErrors, setServerErrors] = useState({});
 
   const [loading, setLoading] = useState(false);
 
@@ -20,19 +19,23 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setServerErrors({});
 
-    setErrorUsername("");
-    setErrorPassword("");
-    setSuccessMsg("");
+    const errors = {};
+    if (!email) errors.email = "Email wajib diisi";
+    if (!password) errors.password = "Password wajib diisi";
+
+    if (Object.keys(errors).length > 0) {
+      setServerErrors(errors);
+      return;
+    }
+
     setLoading(true);
 
     try {
       const response = await axios.post(
         "https://zaul.petik.or.id/api/auth/login",
-        {
-          email,
-          password,
-        },
+        { email, password },
       );
 
       const token = response.data.token;
@@ -40,7 +43,12 @@ const Login = () => {
 
       localStorage.setItem("token", token);
 
-      setSuccessMsg("Login berhasil!");
+      Swal.fire({
+        icon: "success",
+        title: "Login Berhasil",
+        showConfirmButton: false,
+        timer: 1500,
+      });
 
       setTimeout(() => {
         if (decoded.role === "user") {
@@ -48,18 +56,29 @@ const Login = () => {
         } else {
           navigate("/dashboard", { replace: true });
         }
-      }, 1000);
+      }, 1500);
     } catch (error) {
-      console.log(error.response);
+      const errorData = error.response?.data;
+      const errorsArray = errorData?.data || errorData?.errors;
+      const message = errorData?.message || "";
 
-      const message = error.response?.data?.message || "";
-
-      if (message.toLowerCase().includes("email")) {
-        setErrorUsername(message);
+      if (Array.isArray(errorsArray)) {
+        const formattedErrors = {};
+        errorsArray.forEach((err) => {
+          formattedErrors[err.field] = err.message;
+        });
+        setServerErrors(formattedErrors);
+      } else if (message.toLowerCase().includes("email")) {
+        setServerErrors({ email: message });
       } else if (message.toLowerCase().includes("password")) {
-        setErrorPassword(message);
+        setServerErrors({ password: message });
       } else {
-        setErrorPassword("Login gagal, cek kembali data");
+        Swal.fire({
+          icon: "error",
+          title: "Login Gagal",
+          text: message || "Terjadi kesalahan pada server",
+          confirmButtonColor: "#198754",
+        });
       }
     } finally {
       setLoading(false);
@@ -107,26 +126,21 @@ const Login = () => {
               <h3 className="text-center mb-4 fw-bold text-success">Login</h3>
 
               <Form onSubmit={handleSubmit}>
-                {successMsg && (
-                  <div className="alert alert-success text-center py-2">
-                    {successMsg}
-                  </div>
-                )}
-
                 <Form.Group className="mb-3">
                   <Form.Label>Email</Form.Label>
                   <Form.Control
-                    type="text"
+                    type="email"
                     placeholder="Masukkan email"
                     value={email}
+                    isInvalid={!!serverErrors.email}
                     onChange={(e) => {
                       setEmail(e.target.value);
-                      setErrorUsername("");
+                      setServerErrors((prev) => ({ ...prev, email: null }));
                     }}
                   />
-                  {errorUsername && (
-                    <span className="text-danger small">{errorUsername}</span>
-                  )}
+                  <Form.Control.Feedback type="invalid">
+                    {serverErrors.email}
+                  </Form.Control.Feedback>
                 </Form.Group>
 
                 <Form.Group className="mb-3">
@@ -135,14 +149,15 @@ const Login = () => {
                     type="password"
                     placeholder="Masukkan password"
                     value={password}
+                    isInvalid={!!serverErrors.password}
                     onChange={(e) => {
                       setPassword(e.target.value);
-                      setErrorPassword("");
+                      setServerErrors((prev) => ({ ...prev, password: null }));
                     }}
                   />
-                  {errorPassword && (
-                    <span className="text-danger small">{errorPassword}</span>
-                  )}
+                  <Form.Control.Feedback type="invalid">
+                    {serverErrors.password}
+                  </Form.Control.Feedback>
                 </Form.Group>
 
                 <Button
