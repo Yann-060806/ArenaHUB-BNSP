@@ -19,7 +19,6 @@ const NavbarLanding = () => {
           <Nav className="ms-auto align-items-center gap-3">
             <Nav.Link href="#about">Tentang</Nav.Link>
             <Nav.Link href="#features">Fitur</Nav.Link>
-            <Nav.Link href="#testimoni">Testimoni</Nav.Link>
 
             <Button
               className="btn-login"
